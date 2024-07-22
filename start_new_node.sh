@@ -1,10 +1,19 @@
 #!/bin/bash
 
+
+ # 设置变量
+if [ $# -eq 0 ]; then
+  echo "Error: No directory argument provided."
+  echo "Usage: $0 <data_directory>"
+  exit 1
+fi
+
+# Use the provided directory argument
+DATA_DIR=$1
+
 # 保存当前目录
 CURRENT_DIR=$(pwd)
 
-# 设置变量
-DATA_DIR=./data
 DATA_ZIP_URL="https://raw.githubusercontent.com/morph-l2/config-template/main/holesky/data.zip"
 
 # 删除旧的数据目录
